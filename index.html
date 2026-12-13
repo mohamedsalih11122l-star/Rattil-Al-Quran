@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#113f3a">
+  <meta name="description" content="قرآن وأحاديث وأذكار وتسبيح في تطبيق واحد">
+  <title>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">۞</div>
+        <div>
+          <strong>وَرَتِّلِ</strong>
+          <span>الْقُرْآنَ تَرْتِيلًا</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="quran">
+          <span class="nav-icon">☾</span><span>القرآن الكريم</span>
+        </button>
+        <button class="nav-item" data-view="hadith">
+          <span class="nav-icon">◈</span><span>الأحاديث</span>
+        </button>
+        <button class="nav-item" data-view="adhkar">
+          <span class="nav-icon">✦</span><span>الأذكار والتذكير</span>
+        </button>
+        <button class="nav-item" data-view="tasbih">
+          <span class="nav-icon">●</span><span>التسبيح</span>
+        </button>
+        <button class="nav-item" data-view="tafsir">
+          <span class="nav-icon">۞</span><span>تفسير الآيات</span>
+        </button>
+        <button class="nav-item" data-view="prayer">
+          <span class="nav-icon">◷</span><span>مواقيت الصلاة</span>
+        </button>
+        <button class="nav-item" data-view="radio">
+          <span class="nav-icon">◉</span><span>راديو القرآن الكريم</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span><span>الإعدادات والمظهر</span>
+        </button>
+      </nav>
+
+      <button class="install-btn" id="installBtn" hidden>
+        <span>↓</span> تثبيت التطبيق
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+        <div class="today">
+          <span id="hijriDate">التاريخ الهجري</span>
+          <small id="gregorianDate">التاريخ الميلادي</small>
+        </div>
+        <button class="theme-btn" id="themeBtn" aria-label="تغيير النمط">☀</button>
+      </header>
+
+      <section class="view active" id="quranView">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">قراءة واستماع</p>
+            <h1>القرآن الكريم</h1>
+            <p>اقرأ واصغَ إلى تلاوات مختارة</p>
+          </div>
+          <div class="hero-ornament">﷽</div>
+        </div>
+
+        <div class="quran-controls">
+          <label>
+            السورة
+            <select id="surahSelect" aria-label="اختر السورة"></select>
+          </label>
+          <label>
+            القارئ
+            <select id="reciterSelect" aria-label="اختر القارئ">
+              <option value="ar.mansoursalmi">الشيخ منصور السالمي</option>
+              <option value="ar.alafasy">مشاري العفاسي</option>
+              <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+              <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+              <option value="ar.minshawi">محمد صديق المنشاوي</option>
+              <option value="ar.husary">محمود خليل الحصري</option>
+              <option value="ar.abdulbasit">عبد الباسط عبد الصمد</option>
+              <option value="ar.ajamy">أحمد بن علي العجمي</option>
+              <option value="ar.ghamdi">سعد الغامدي</option>
+              <option value="ar.shatri">أبو بكر الشاطري</option>
+              <option value="ar.shuraym">سعود الشريم</option>
+              <option value="ar.ayyoub">محمد أيوب</option>
+              <option value="ar.juhany">عبد الله الجهني</option>
+              <option value="ar.jibreel">محمد جبريل</option>
+              <option value="ar.hudhaify">علي الحذيفي</option>
+              <option value="ar.tablawy">محمد الطبلاوي</option>
+              <option value="ar.bandar">بندر بليلة</option>
+              <option value="ar.kandari">فارس عباد</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="audio-card">
+          <button class="play-btn" id="playSurahBtn" aria-label="تشغيل السورة">▶</button>
+          <div class="track-info">
+            <strong id="trackTitle">سورة الفاتحة</strong>
+            <span id="trackSubtitle">مشاري العفاسي</span>
+          </div>
+          <button class="download-btn" id="downloadBtn">تحميل السورة</button>
+          <audio id="audioPlayer" preload="metadata"></audio>
+        </div>
+
+        <div class="offline-card">
+          <div>
+            <strong>المصحف كاملًا دون اتصال</strong>
+            <span id="offlineStatus">النص غير محمّل · الصوت بحسب السورة المحمّلة</span>
+          </div>
+          <div class="offline-actions">
+            <button class="soft-btn" id="downloadFullQuran">تنزيل نص المصحف كاملاً</button>
+            <button class="soft-btn" id="downloadFullAudio">تنزيل سور القارئ المختار</button>
+          </div>
+        </div>
+
+        <article class="quran-text" id="quranText">
+          <div class="loading">جارِ تحميل الآيات...</div>
+        </article>
+      </section>
+
+      <section class="view" id="hadithView">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">نورٌ وهدى</p>
+            <h1>الأحاديث النبوية</h1>
+          </div>
+          <div class="hadith-filters">
+            <select id="hadithBook" aria-label="اختر مجموعة الأحاديث">
+              <option value="all">جميع المختارات</option>
+              <option value="bukhari">صحيح البخاري</option>
+              <option value="muslim">صحيح مسلم</option>
+              <option value="nawawi">الأربعون النووية</option>
+              <option value="tirmidhi">جامع الترمذي</option>
+            </select>
+            <select id="hadithCompanion" aria-label="اختر الصحابي">
+              <option value="all">جميع الصحابة</option>
+              <option value="aisha">عائشة رضي الله عنها</option>
+              <option value="umar">عمر بن الخطاب رضي الله عنه</option>
+              <option value="ali">علي بن أبي طالب رضي الله عنه</option>
+              <option value="abu-bakr">أبو بكر الصديق رضي الله عنه</option>
+              <option value="fatima">فاطمة الزهراء رضي الله عنها</option>
+            </select>
+          </div>
+        </div>
+        <div class="hadith-list" id="hadithList"></div>
+      </section>
+
+      <section class="view" id="adhkarView">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">طمأنينة القلب</p>
+            <h1>الأذكار والتذكير</h1>
+          </div>
+          <button class="soft-btn" id="reminderBtn">تفعيل تذكير الأذكار</button>
+        </div>
+        <div class="adhkar-tabs" role="tablist">
+          <button class="adhkar-tab active" data-adhkar="morning">أذكار الصباح</button>
+          <button class="adhkar-tab" data-adhkar="evening">أذكار المساء</button>
+          <button class="adhkar-tab" data-adhkar="prayer">أذكار بعد الصلاة</button>
+          <button class="adhkar-tab" data-adhkar="sleep">أذكار النوم</button>
+        </div>
+        <div class="adhkar-list" id="adhkarList"></div>
+      </section>
+
+      <section class="view" id="tafsirView">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">فهم ومعنى</p>
+            <h1>تفسير الآيات</h1>
+          </div>
+        </div>
+        <div class="tafsir-controls">
+          <label>
+            السورة
+            <select id="tafsirSurahSelect" aria-label="اختر سورة للتفسير"></select>
+          </label>
+          <label>
+            التفسير
+            <select id="tafsirEdition" aria-label="اختر نوع التفسير">
+              <option value="ar.muyassar">التفسير الميسر</option>
+              <option value="ar.jalalayn">تفسير الجلالين</option>
+            </select>
+          </label>
+        </div>
+        <article class="tafsir-card">
+          <div class="tafsir-ayah" id="tafsirAyahSelectRow">
+            <label for="tafsirAyahSelect">الآية</label>
+            <select id="tafsirAyahSelect" aria-label="اختر الآية"></select>
+          </div>
+          <div class="tafsir-text" id="tafsirText">
+            <div class="loading">اختر الآية لعرض التفسير...</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="tasbihView">
+        <div class="tasbih-layout">
+          <div class="tasbih-main">
+            <p class="eyebrow">سبحان الله وبحمده</p>
+            <h1>التسبيح</h1>
+            <div class="dhikr-select" id="dhikrSelect">
+              <button class="active" data-dhikr="سبحان الله">سبحان الله</button>
+              <button data-dhikr="الحمد لله">الحمد لله</button>
+              <button data-dhikr="الله أكبر">الله أكبر</button>
+              <button data-dhikr="لا إله إلا الله">لا إله إلا الله</button>
+            </div>
+            <button class="tasbih-counter" id="tasbihCounter" aria-label="عد التسبيحات">
+              <span id="tasbihCount">0</span>
+              <small id="tasbihDhikr">سبحان الله</small>
+            </button>
+            <div class="counter-actions">
+              <button id="resetCounter" class="soft-btn">تصفير العدّاد</button>
+              <button id="voiceTasbih" class="soft-btn">▶ استمع للذكر</button>
+              <button id="goalMinus" class="goal-btn" aria-label="تقليل الهدف">−</button>
+              <span>الهدف: <strong id="goalCount">33</strong></span>
+              <button id="goalPlus" class="goal-btn" aria-label="زيادة الهدف">+</button>
+            </div>
+          </div>
+          <aside class="tasbih-history">
+            <h2>الإحصاءات</h2>
+            <div class="stat"><span>اليوم</span><strong id="todayCount">0</strong></div>
+            <div class="stat"><span>المجموع</span><strong id="totalCount">0</strong></div>
+            <div class="stat"><span>الأذكار المكتملة</span><strong id="completedCount">0</strong></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="prayerView">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">أوقات العبادة</p>
+            <h1>مواقيت الصلاة</h1>
+          </div>
+          <button class="soft-btn" id="locatePrayerBtn">📍 تحديد موقعي</button>
+        </div>
+
+        <div class="prayer-location">
+          <label>
+            المدينة
+            <input id="prayerCity" type="text" value="القاهرة" placeholder="مثال: القاهرة">
+          </label>
+          <label>
+            الدولة
+            <input id="prayerCountry" type="text" value="مصر" placeholder="مثال: مصر">
+          </label>
+          <button class="soft-btn" id="loadPrayerTimes">عرض المواقيت</button>
+        </div>
+
+        <article class="prayer-card">
+          <div class="prayer-date">
+            <strong id="prayerHijriDate">التاريخ الهجري</strong>
+            <span id="prayerGregorianDate">التاريخ الميلادي</span>
+          </div>
+          <div class="prayer-times" id="prayerTimes">
+            <div class="loading">جارِ تحميل مواقيت الصلاة...</div>
+          </div>
+        </article>
+
+        <div class="prayer-actions">
+          <label>
+            الإقامة بعد الأذان
+            <select id="iqamaDelay">
+              <option value="5">5 دقائق</option>
+              <option value="10" selected>10 دقائق</option>
+              <option value="15">15 دقيقة</option>
+              <option value="20">20 دقيقة</option>
+            </select>
+          </label>
+          <label class="setting-row prayer-adhan-toggle" for="adhanEnabled">
+            <span><strong>الأذان التلقائي</strong><small>تشغيل صوت الأذان عند دخول الوقت</small></span>
+            <input class="toggle" id="adhanEnabled" type="checkbox">
+          </label>
+          <button class="soft-btn" id="testAdhanBtn" type="button">▶ اختبار صوت الأذان</button>
+        </div>
+      </section>
+
+      <section class="view" id="radioView">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">بث مباشر من مصر</p>
+            <h1>راديو القرآن الكريم</h1>
+          </div>
+        </div>
+
+        <article class="radio-card">
+          <div class="radio-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="radio-info">
+            <strong id="radioTitle">إذاعة القرآن الكريم من القاهرة</strong>
+            <span id="radioStatus">جاهزة للبث المباشر</span>
+          </div>
+          <button class="radio-play-btn" id="radioPlayBtn" aria-label="تشغيل راديو القرآن الكريم">▶</button>
+          <audio id="radioPlayer" preload="none"></audio>
+        </article>
+
+        <div class="radio-stations">
+          <button class="radio-station active" data-name="إذاعة القرآن الكريم من القاهرة" data-url="https://radio.xecod.com/station/quran-cairo">
+            <strong>القرآن الكريم</strong>
+            <span>البث الرئيسي</span>
+          </button>
+          <button class="radio-station" data-name="إذاعة تلاوات خاشعة" data-url="https://backup.qurango.net/radio/salma">
+            <strong>تلاوات خاشعة</strong>
+            <span>تلاوات مختارة</span>
+          </button>
+          <button class="radio-station" data-name="إذاعة تفسير القرآن الكريم" data-url="https://backup.qurango.net/radio/tafseer">
+            <strong>تفسير القرآن</strong>
+            <span>تفسير وبث مباشر</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">خصص تجربتك</p>
+            <h1>الإعدادات والمظهر</h1>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <div class="settings-column">
+            <article class="settings-card">
+              <div class="settings-card-heading">
+                <div>
+                  <h2>المظهر</h2>
+                  <p>اختر النمط المناسب لك</p>
+                </div>
+                <span class="settings-symbol">◐</span>
+              </div>
+              <div class="theme-options" id="themeOptions" role="radiogroup" aria-label="نمط المظهر">
+                <button class="theme-option active" data-theme="light" role="radio" aria-checked="true">
+                  <span class="theme-preview light-preview"><i></i><i></i><i></i></span>
+                  <strong>فاتح</strong>
+                </button>
+                <button class="theme-option" data-theme="dark" role="radio" aria-checked="false">
+                  <span class="theme-preview dark-preview"><i></i><i></i><i></i></span>
+                  <strong>داكن</strong>
+                </button>
+                <button class="theme-option" data-theme="system" role="radio" aria-checked="false">
+                  <span class="theme-preview system-preview"><i></i><i></i><i></i></span>
+                  <strong>حسب النظام</strong>
+                </button>
+              </div>
+            </article>
+
+            <article class="settings-card">
+              <div class="settings-card-heading">
+                <div>
+                  <h2>لون التطبيق</h2>
+                  <p>اختر اللون الأساسي</p>
+                </div>
+              </div>
+              <div class="accent-options" id="accentOptions" role="radiogroup" aria-label="لون التطبيق">
+                <button class="accent-option active" data-accent="green" role="radio" aria-checked="true" style="--accent:#113f3a" aria-label="اخضر"></button>
+                <button class="accent-option" data-accent="blue" role="radio" aria-checked="false" style="--accent:#285b7a" aria-label="ازرق"></button>
+                <button class="accent-option" data-accent="purple" role="radio" aria-checked="false" style="--accent:#654a78" aria-label="بنفسجي"></button>
+                <button class="accent-option" data-accent="brown" role="radio" aria-checked="false" style="--accent:#745b43" aria-label="بني"></button>
+              </div>
+            </article>
+
+            <article class="settings-card">
+              <div class="settings-card-heading">
+                <div>
+                  <h2>خط القرآن</h2>
+                  <p>ضبط حجم النص في صفحات القراءة</p>
+                </div>
+                <strong id="fontSizeLabel">متوسط</strong>
+              </div>
+              <div class="range-row">
+                <span class="font-a">أ</span>
+                <input id="fontSizeRange" type="range" min="19" max="34" step="1" value="26" aria-label="حجم خط القرآن">
+                <span class="font-a large">أ</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="settings-column">
+            <article class="settings-card">
+              <div class="settings-card-heading">
+                <div>
+                  <h2>التشغيل والتنبيهات</h2>
+                  <p>إدارة التخصيصات</p>
+                </div>
+              </div>
+              <label class="setting-row" for="autoPlay">
+                <span><strong>تشغيل السورة تلقائيًا</strong><small>تشغيل التلاوة عند اختيار سورة</small></span>
+                <input class="toggle" id="autoPlay" type="checkbox">
+              </label>
+              <label class="setting-row" for="dailyReminder">
+                <span><strong>تذكير الأذكار اليومي</strong><small>إشعار في وقت محدد</small></span>
+                <input class="toggle" id="dailyReminder" type="checkbox">
+              </label>
+              <label class="setting-row setting-time" for="reminderTime">
+                <span><strong>وقت التذكير</strong><small>يُستخدم عندما تكون التنبيهات مفعلة</small></span>
+                <input id="reminderTime" type="time" value="20:00">
+              </label>
+              <label class="select-setting">
+                صوت التذكير الخاشع
+                <select id="reminderVoiceStyle">
+                  <option value="khushoo">صوت رجل عربي هادئ وخاشع</option>
+                  <option value="deep">صوت رجالي عميق</option>
+                  <option value="soft">صوت رجالي خفيف وهادئ</option>
+                </select>
+              </label>
+              <button class="soft-btn" id="testReminderVoice" type="button">معاينة صوت التذكير</button>
+            </article>
+
+            <article class="settings-card">
+              <div class="settings-card-heading">
+                <div>
+                  <h2>القراءة والتلاوة</h2>
+                  <p>تفضيلات القرآن الافتراضية</p>
+                </div>
+              </div>
+              <label class="select-setting">
+                القارئ الافتراضي
+                <select id="defaultReciter">
+                  <option value="ar.mansoursalmi">الشيخ منصور السالمي</option>
+                  <option value="ar.alafasy">مشاري العفاسي</option>
+                  <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+                  <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+                  <option value="ar.minshawi">محمد صديق المنشاوي</option>
+                  <option value="ar.husary">محمود خليل الحصري</option>
+                </select>
+              </label>
+              <label class="select-setting">
+                الترجمة
+                <select id="translationSetting">
+                  <option value="none">بدون ترجمة</option>
+                  <option value="en">الإنجليزية</option>
+                  <option value="fr">الفرنسية</option>
+                </select>
+              </label>
+            </article>
+
+            <article class="settings-card">
+              <div class="settings-card-heading">
+                <div>
+                  <h2>صوت الشيخ منصور السالمي</h2>
+                  <p>ارفع تسجيلاتك الأصلية للذكر والتسبيح والتذكير</p>
+                </div>
+              </div>
+              <label class="audio-upload-row">
+                <span><strong>الأذكار</strong><small id="adhkarAudioStatus">لم يتم رفع ملف</small></span>
+                <input id="adhkarAudioFile" type="file" accept="audio/*">
+              </label>
+              <label class="audio-upload-row">
+                <span><strong>التسبيح</strong><small id="tasbihAudioStatus">لم يتم رفع ملف</small></span>
+                <input id="tasbihAudioFile" type="file" accept="audio/*">
+              </label>
+              <label class="audio-upload-row">
+                <span><strong>التذكير اليومي</strong><small id="reminderAudioStatus">لم يتم رفع ملف</small></span>
+                <input id="reminderAudioFile" type="file" accept="audio/*">
+              </label>
+            </article>
+
+            <button class="reset-settings" id="resetSettings">إعادة تعيين الإعدادات</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
